@@ -1,0 +1,7 @@
+Host suse-vm
+    HostName localhost
+    User vmuser
+    Port 2222
+    # This prevents errors if you rebuild the container later
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null

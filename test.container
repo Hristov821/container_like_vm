@@ -1,0 +1,17 @@
+[Unit]
+Description=My Persistent SUSE VM
+
+[Container]
+Image=localhost/suse-vm-image 
+ContainerName=suse-vm
+# If HostName with capital N failed, use hostname lowercase
+HostName=suse-vm
+PublishPort=2222:22
+# This is the most compatible way to pass "privileged" to a Quadlet
+Label=io.podman.privileged=true
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
