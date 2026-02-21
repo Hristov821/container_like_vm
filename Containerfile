@@ -1,4 +1,5 @@
 # Use openSUSE Leap as the base
+# podman build -t suse-vm-image .
 FROM registry.opensuse.org/opensuse/leap:latest
 
 # 1. Install systemd, SSH, sudo, and basic networking tools
@@ -7,6 +8,8 @@ RUN zypper -n in \
     openssh \
     sudo \
     iproute2 \
+    wget \
+    hostname \
     vim && \
     zypper clean -a
 
@@ -26,12 +29,14 @@ RUN (cd /lib/systemd/system/sysinit.target.wants/; for i in *; do [ $i == \
 # 3. Create the group, then the user
 RUN groupadd -r wheel && \
     useradd -m -G wheel -s /bin/bash vmuser && \
-    echo "vmuser:linux" | chpasswd && \
+    echo "vmuser:abcd1234" | chpasswd && \
     echo "%wheel ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
 
 RUN echo "root:abcd1234" | chpasswd
 # 4. Enable SSH service
 RUN systemctl enable sshd
+
+COPY work /tmp/
 
 # Set the init process as the entry point
 CMD ["/usr/lib/systemd/systemd"]

@@ -1,0 +1,21 @@
+services:
+  first-service:          # This is the SERVICE name (internal DNS)
+    image: localhost/suse-vm-image 
+    container_name: first 
+    hostname: first
+    volumes:
+      - /home/icko/projects/container_vm_like/work2:/install/download:z
+    networks:
+      - internal-net
+
+  second-service:
+    image: localhost/suse-vm-image 
+    container_name: second 
+    hostname: second
+    volumes:
+      - /home/icko/projects/container_vm_like/work2:/install/download:z
+    networks:
+      - internal-net
+
+networks:
+  internal-net:
